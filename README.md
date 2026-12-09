@@ -1,0 +1,2 @@
+# it_help_chatbot
+社内ITルール集をもとに回答するRAGチャットボット

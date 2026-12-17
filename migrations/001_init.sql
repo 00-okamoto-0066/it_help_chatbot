@@ -38,7 +38,10 @@ CREATE TABLE eval_runs (
   question_total smallint NULL CHECK (question_total > 0),
   correct_count smallint NULL CHECK (correct_count >= 0),
   accuracy numeric(5,4) NULL CHECK (accuracy BETWEEN 0 AND 1),
-  memo text NULL
+  memo text NULL,
+  CONSTRAINT eval_runs_correct_le_total
+    CHECK (correct_count <= question_total)
+
 );
 
 CREATE TABLE eval_results (
